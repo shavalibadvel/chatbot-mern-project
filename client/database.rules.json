@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "messages": {
+      "$roomId": {
+        ".read": true,
+        "$messageId": {
+          ".write": "!data.exists()",
+          ".validate": "newData.hasChildren(['content', 'senderId', 'timestamp']) && newData.child('content').isString() && newData.child('content').val().length <= 2000"
+        }
+      }
+    },
+    "typing": {
+      "$roomId": {
+        ".read": true,
+        "$userId": { ".write": true, ".validate": "newData.hasChildren(['isTyping', 'timestamp'])" }
+      }
+    },
+    "status": {
+      "$userId": { ".read": true, ".write": true }
+    }
+  }
+}
